@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADING DECODED</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111a2b;border-bottom:1px solid #263248}
+.logo{font-size:24px;font-weight:bold;color:#25d6a0}
+.logo span{color:white}
+header p{color:#8995a9;font-size:12px}
+nav{display:flex;gap:22px;padding:16px;overflow:auto;background:#101827}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+main{padding:18px;max-width:1000px;margin:auto}
+h2{font-size:20px}
+.muted{color:#8995a9;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#121c2d;padding:17px;border-radius:12px;border:1px solid #263248}
+.price{font-size:19px;font-weight:bold;margin-top:12px}
+.green{color:#25d6a0}
+.chart{height:230px;background:#101a2a;border:1px solid #263248;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8995a9;padding:20px}
+button{background:#25d6a0;color:#07130f;border:0;border-radius:8px;padding:14px;font-weight:bold}
+footer{text-align:center;padding:30px;color:#8995a9}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TRADING <span>DECODED</span></div>
+<p>TRADE SMART. STAY DISCIPLINED.</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#markets">Markets</a>
+<a href="#charts">Charts</a>
+<a href="#about">About</a>
+</nav>
+<main id="home">
+<h2>Welcome to Trading Decoded</h2>
+<p class="muted">Your trading dashboard starts here.</p>
+
+<h2 id="markets">Synthetic Markets</h2>
+<div class="cards">
+<div class="card">
+<div class="muted">Volatility 10</div>
+<div class="price green">--</div>
+</div>
+<div class="card">
+<div class="muted">Volatility 25</div>
+<div class="price green">--</div>
+</div>
+<div class="card">
+<div class="muted">Volatility 50</div>
+<div class="price green">--</div>
+</div>
+<div class="card">
+<div class="muted">Volatility 100</div>
+<div class="price green">--</div>
+</div>
+</div>
+
+<h2 id="charts">Trading Chart</h2>
+<div class="chart">
+Live Deriv market chart will appear here after API integration.
+</div>
+
+<h2>Trading Tools</h2>
+<div class="card">
+<p>Market analysis</p>
+<p class="muted">Learn liquidity, price action and risk management.</p>
+<button onclick="alert('Coming soon!')">Explore Tools</button>
+</div>
+
+<h2 id="about">About Us</h2>
+<p class="muted">TRADING DECODED helps traders understand financial markets through education, analysis and trading tools.</p>
+</main>
+<footer>TRADING DECODED © 2026</footer>
+</body>
+</html>
