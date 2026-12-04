@@ -1,5 +1,251 @@
-Live Volatility 10, 25, 50, 75 and 100 prices.
-Interactive trading charts.
-Market selection.
-Professional dark dashboard.
-Deriv account connection (added separately).
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRADING DECODED | Trading Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e19;color:#edf3ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#101a2b;border-bottom:1px solid #26354c;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;color:#24d6a0}
+.logo span{color:white}
+header small{color:#8190a8}
+nav{display:flex;gap:20px;padding:15px;overflow-x:auto;background:#111b2c;position:sticky;top:77px;z-index:4}
+nav a{color:#aebbd0;text-decoration:none;white-space:nowrap;font-size:13px}
+main{max-width:1100px;margin:auto;padding:18px}
+section{margin-bottom:30px;scroll-margin-top:135px}
+h2{font-size:20px}
+.muted{color:#91a0b7;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#121e30;border:1px solid #293950;border-radius:13px;padding:16px}
+.price{font-size:20px;font-weight:bold;color:#25d6a0;margin-top:12px}
+.status{font-size:12px;color:#f4c45d;margin:12px 0}
+button,select{padding:12px;border:0;border-radius:8px;font-weight:bold}
+button{background:#24d6a0;color:#07130f;cursor:pointer}
+button.secondary{background:#293950;color:white}
+button.danger{background:#ff6477;color:#16090d}
+input,select{background:#1b2a40;color:white;border:1px solid #35445d}
+.chartbox{background:#121e30;border:1px solid #293950;border-radius:13px;padding:14px}
+canvas{width:100%;height:250px;display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bot{margin-top:12px}
+.contact{display:flex;align-items:center;gap:14px;margin:15px 0}
+.contact a{color:#25d6a0;text-decoration:none}
+.icon{font-size:23px;width:30px}
+footer{text-align:center;padding:30px;color:#91a0b7}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TRADING <span>DECODED</span></div>
+<small>TRADE SMART. STAY DISCIPLINED.</small>
+</header>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#markets">Markets</a>
+<a href="#charts">Charts</a>
+<a href="#bots">Bot Sessions</a>
+<a href="#tools">Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<main>
+<section id="dashboard">
+<h2>Welcome to Trading Decoded</h2>
+<p class="muted">Your personal trading command centre.</p>
+<div class="grid">
+<div class="card"><small>Market connection</small><div id="connection" class="price">Connecting...</div></div>
+<div class="card"><small>Selected market</small><div id="selectedMarket" class="price">Volatility 10</div></div>
+</div>
+</section>
+
+<section id="markets">
+<h2>Live Synthetic Markets</h2>
+<p class="muted">Live public tick data from Deriv.</p>
+<div id="marketStatus" class="status">Connecting to market data...</div>
+<div class="grid">
+<div class="card"><small>Volatility 10</small><div id="R_10" class="price">--</div></div>
+<div class="card"><small>Volatility 25</small><div id="R_25" class="price">--</div></div>
+<div class="card"><small>Volatility 50</small><div id="R_50" class="price">--</div></div>
+<div class="card"><small>Volatility 75</small><div id="R_75" class="price">--</div></div>
+<div class="card"><small>Volatility 100</small><div id="R_100" class="price">--</div></div>
+</div>
+</section>
+
+<section id="charts">
+<h2>Market Charts</h2>
+<div class="chartbox">
+<select id="marketSelect">
+<option value="R_10">Volatility 10</option>
+<option value="R_25">Volatility 25</option>
+<option value="R_50">Volatility 50</option>
+<option value="R_75">Volatility 75</option>
+<option value="R_100">Volatility 100</option>
+</select>
+<canvas id="chart"></canvas>
+<p class="muted">Live tick history. This is not a trading signal.</p>
+</div>
+</section>
+
+<section id="bots">
+<h2>Bot Sessions</h2>
+<p class="muted">Manage your bot workspace and monitor sessions.</p>
+<div class="grid">
+<div class="card"><small>Active sessions</small><div class="price" id="activeBots">0</div></div>
+<div class="card"><small>Total sessions</small><div class="price" id="totalBots">0</div></div>
+</div>
+<div class="card bot">
+<h3>New Bot Session</h3>
+<p class="muted">Choose a market to prepare a demo session.</p>
+<select id="botMarket">
+<option value="R_10">Volatility 10</option>
+<option value="R_25">Volatility 25</option>
+<option value="R_50">Volatility 50</option>
+<option value="R_75">Volatility 75</option>
+<option value="R_100">Volatility 100</option>
+</select>
+<div class="actions">
+<button onclick="startBot()">Start demo session</button>
+<button class="secondary" onclick="clearHistory()">Clear history</button>
+</div>
+<p class="status" id="botStatus">No active demo sessions.</p>
+<p class="muted">These controls manage demo session records only. They do not place real trades or run an automated trading strategy.</p>
+</div>
+<h3>Session History</h3>
+<div class="card" id="history"><p class="muted">No sessions yet.</p></div>
+</section>
+
+<section id="tools">
+<h2>Trading Tools</h2>
+<div class="grid">
+<div class="card"><h3>Liquidity</h3><p class="muted">Study liquidity sweeps and market structure.</p></div>
+<div class="card"><h3>Fibonacci</h3><p class="muted">Explore retracement levels.</p></div>
+<div class="card"><h3>Risk Management</h3><p class="muted">Plan risk before entering trades.</p></div>
+<div class="card"><h3>Price Action</h3><p class="muted">Study candles and price behaviour.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Connect With Me</h2>
+<p class="muted">Follow TRADING DECODED and get in touch.</p>
+<div class="card">
+<div class="contact"><span class="icon">🟢</span><div><b>WhatsApp</b><br><a href="https://wa.me/254113207694" target="_blank">0113207694</a></div></div>
+<div class="contact"><span class="icon">📸</span><div><b>Instagram</b><br><a href="https://instagram.com/lil_._tjr" target="_blank">@lil_._tjr</a></div></div>
+<div class="contact"><span class="icon">✉️</span><div><b>Email</b><br><a href="mailto:dennismutabari37@gmail.com">dennismutabari37@gmail.com</a></div></div>
+<div class="contact"><span class="icon">▶️</span><div><b>YouTube</b><br><a href="https://youtube.com/@tradingdecoded1" target="_blank">@tradingdecoded1</a></div></div>
+<div class="contact"><span class="icon">✈️</span><div><b>Telegram</b><br><span class="muted">Channel coming soon</span></div></div>
+</div>
+</section>
+</main>
+
+<footer>TRADING DECODED © 2026<br><small>Trade responsibly. Educational tools only.</small></footer>
+
+<script>
+const APP_ID="1089";
+const symbols=["R_10","R_25","R_50","R_75","R_100"];
+let socket=null;
+let historyData={};
+let selected="R_10";
+let sessions=[];
+symbols.forEach(s=>historyData[s]=[]);
+
+function connect(){
+socket=new WebSocket("wss://ws.derivws.com/websockets/v3?app_id="+APP_ID);
+socket.onopen=()=>{
+document.getElementById("connection").textContent="Connected";
+document.getElementById("marketStatus").textContent="Connected. Receiving prices...";
+symbols.forEach(s=>socket.send(JSON.stringify({ticks:s,subscribe:1})));
+};
+socket.onmessage=e=>{
+const d=JSON.parse(e.data);
+if(d.tick){
+const s=d.tick.symbol;
+const q=Number(d.tick.quote);
+document.getElementById(s).textContent=q.toLocaleString("en-US");
+historyData[s].push(q);
+if(historyData[s].length>60)historyData[s].shift();
+document.getElementById("marketStatus").textContent="Live prices updating";
+drawChart();
+}
+};
+socket.onerror=()=>{
+document.getElementById("marketStatus").textContent="Connection error. Please retry.";
+};
+socket.onclose=()=>{
+document.getElementById("connection").textContent="Disconnected";
+document.getElementById("marketStatus").textContent="Reconnecting...";
+setTimeout(connect,5000);
+};
+}
+
+function drawChart(){
+const c=document.getElementById("chart");
+const ctx=c.getContext("2d");
+const w=c.clientWidth,h=250;
+c.width=w*devicePixelRatio;
+c.height=h*devicePixelRatio;
+ctx.scale(devicePixelRatio,devicePixelRatio);
+ctx.clearRect(0,0,w,h);
+const values=historyData[selected];
+if(values.length<2){
+ctx.fillStyle="#91a0b7";
+ctx.fillText("Waiting for price ticks...",15,30);
+return;
+}
+const min=Math.min(...values),max=Math.max(...values),range=max-min||1;
+ctx.strokeStyle="#293950";
+for(let i=1;i<4;i++){
+ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke();
+}
+ctx.strokeStyle="#24d6a0";ctx.lineWidth=2;ctx.beginPath();
+values.forEach((v,i)=>{
+const x=i*w/(values.length-1);
+const y=h-15-(v-min)/range*(h-30);
+if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+});
+ctx.stroke();
+}
+document.getElementById("marketSelect").onchange=e=>{
+selected=e.target.value;
+document.getElementById("selectedMarket").textContent=e.target.options[e.target.selectedIndex].text;
+drawChart();
+};
+
+function updateBots(){
+document.getElementById("activeBots").textContent=sessions.filter(x=>x.active).length;
+document.getElementById("totalBots").textContent=sessions.length;
+document.getElementById("history").innerHTML=sessions.length?sessions.map((s,i)=>`
+<div style="padding:10px;border-bottom:1px solid #293950">
+<b>Session ${i+1}</b> — ${s.market}
+<br><small>${s.time} | ${s.active?"Running demo":"Stopped"}</small>
+<div class="actions">
+<button class="secondary" onclick="stopBot(${s.id})">Stop</button>
+</div>
+</div>`).join(""):"<p class='muted'>No sessions yet.</p>";
+}
+function startBot(){
+const market=document.getElementById("botMarket");
+const name=market.options[market.selectedIndex].text;
+sessions.push({id:Date.now(),market:name,time:new Date().toLocaleString(),active:true});
+document.getElementById("botStatus").textContent="Demo session created: "+name;
+updateBots();
+}
+function stopBot(id){
+sessions=sessions.map(s=>s.id===id?{...s,active:false}:s);
+document.getElementById("botStatus").textContent="Demo session stopped.";
+updateBots();
+}
+function clearHistory(){
+sessions=[];
+document.getElementById("botStatus").textContent="Session history cleared.";
+updateBots();
+}
+connect();
+</script>
+</body>
+  </html>
+  
